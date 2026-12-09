@@ -1,10 +1,10 @@
 {
-  "name": "bindex-forge-api",
+  "name": "bindex-forge",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:api": "wrangler dev",
-    "deploy:api": "wrangler deploy"
+    "build:pages": "echo 'BINDEX Forge Pages build ready'",
+    "dev": "wrangler pages dev web"
   },
   "dependencies": {
     "forma-3d": "0.4.6"
