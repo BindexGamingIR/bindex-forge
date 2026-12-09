@@ -89,7 +89,8 @@ export default {
             { role: "user", content: userContent }
           ],
           temperature: 0.2,
-          max_tokens: 3500
+          max_tokens: 3500,
+          chat_template_kwargs: { enable_thinking: false }
         });
         const parsed = parseModelJson(extractText(result));
         const code = stripCodeFences(parsed.code);
