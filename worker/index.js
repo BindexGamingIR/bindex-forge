@@ -1,4 +1,4 @@
-import { exportMesh } from "forma-3d";
+import { evalPipe, exportMesh } from "forma-3d";
 
 const MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
 const ALLOWED_ORIGIN = "https://forge.bindexgaming.ir";
@@ -94,6 +94,7 @@ export default {
         });
         const parsed = parseModelJson(extractText(result));
         const code = stripCodeFences(parsed.code);
+        if (code) await evalPipe(code, { strict: true });
         const description = String(parsed.description || "").trim();
         if (parsed.refusal === true) return json({ refusal: true, description, code: "" }, 200, origin);
         if (!code || code.length > MAX_CODE_LENGTH) return json({ error: "The AI did not produce a usable Forma script. Please refine your request." }, 502, origin);
