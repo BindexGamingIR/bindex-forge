@@ -1,0 +1,15 @@
+{
+  "name": "bindex-forge-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:api": "wrangler dev",
+    "deploy:api": "wrangler deploy"
+  },
+  "dependencies": {
+    "forma-3d": "0.4.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
