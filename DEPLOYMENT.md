@@ -16,6 +16,9 @@ Use these build settings:
 - Root directory: **/**
 - Build command: **npm run build:pages**
 - Build output directory: **web**
+- Deploy command (only if your build system requires one): `npm run deploy:pages`
+
+**Important:** Never use `npx wrangler deploy` or `npm run deploy:api` for this Pages project. Those commands target a standalone Worker. For a normal Cloudflare Pages Git integration deployment, leave the deploy command empty so Pages publishes the configured output directory automatically. If your Cloudflare build configuration explicitly requires a deploy command, use `npm run deploy:pages`.
 
 The repository's `wrangler.jsonc` declares the Pages output directory and the Workers AI binding named `AI`.
 
