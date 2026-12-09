@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bindex-forge-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-09",
+  "ai": {
+    "binding": "AI"
+  },
+  "routes": [
+    {
+      "pattern": "api.forge.bindexgaming.ir",
+      "custom_domain": true
+    }
+  ]
+}
