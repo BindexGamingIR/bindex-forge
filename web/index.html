@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212121">
+  <title>BINDEX Forge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="BINDEX Forge home"><span class="brand-symbol">B</span><span>BINDEX Forge</span></a>
+        <button class="sidebar-toggle" id="sidebarClose" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span><span>New project</span></button>
+      <div class="nav-caption">WORKSPACE</div>
+      <button class="nav-item selected"><span class="nav-icon">⌂</span> Studio</button>
+      <button class="nav-item" id="allProjects"><span class="nav-icon">▤</span> All projects <span class="nav-count" id="projectTotal">0</span></button>
+      <div class="nav-caption projects-caption">YOUR PROJECTS <span id="todayCount">0/5</span></div>
+      <div class="project-list" id="projectList"><div class="empty-projects">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom">
+        <div class="quota">
+          <div class="quota-row"><span>Daily project limit</span><b id="quotaText">5 remaining</b></div>
+          <div class="quota-track"><span id="quotaBar"></span></div>
+          <p>New projects reset every day. Editing is unlimited.</p>
+        </div>
+        <div class="account-row"><div class="account-avatar">G</div><div class="account-info"><b>Guest workspace</b><span>Saved on this device</span></div><button class="account-menu" aria-label="Account menu">···</button></div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="topbar-title"><span class="topbar-brand">BINDEX Forge</span><span class="divider">/</span><span id="topProjectName">New project</span></div>
+        <div class="topbar-right"><span class="cloud-status"><i></i> Local workspace</span><button class="top-icon" title="Settings">⚙</button></div>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark">B</div>
+          <h1>What are we building?</h1>
+          <p>Describe a 3D idea. BINDEX Forge will turn your words into a model you can explore.</p>
+          <div class="starter-grid">
+            <button class="starter" data-prompt="Create a rectangular mounting plate with four corner holes"><span class="starter-icon">▱</span><span><b>Mechanical part</b><small>A plate with four holes</small></span><span class="starter-arrow">↗</span></button>
+            <button class="starter" data-prompt="Create a simple laptop with a keyboard and screen"><span class="starter-icon">▣</span><span><b>Product concept</b><small>A laptop prototype</small></span><span class="starter-arrow">↗</span></button>
+            <button class="starter" data-prompt="Create a simple gear with a center hole"><span class="starter-icon">⚙</span><span><b>Engineering idea</b><small>A simple gear</small></span><span class="starter-arrow">↗</span></button>
+            <button class="starter" data-prompt="Create a minimal desk lamp"><span class="starter-icon">⌁</span><span><b>Everyday object</b><small>A minimal desk lamp</small></span><span class="starter-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea id="prompt" rows="1" aria-label="Message BINDEX Forge" placeholder="Describe the 3D project you want to create..." required></textarea>
+          <div class="composer-bottom"><span class="composer-hint"><kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for a new line</span><button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <div class="composer-note">Each conversation is dedicated to one project. You can refine it as much as you like.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="model-modal" id="modelModal" aria-hidden="true">
+    <div class="modal-top"><div><b id="modalTitle">3D preview</b><span>Interactive model viewer</span></div><button id="closeModal" aria-label="Close fullscreen">×</button></div>
+    <div class="modal-view" id="modalView"></div>
+    <div class="modal-bottom"><span>Drag to rotate · Scroll to zoom · Right-drag to pan</span><button id="modalReset">Reset view</button></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
